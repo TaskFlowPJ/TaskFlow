@@ -1,12 +1,7 @@
 
 import Register from "./pages/Register";
 import { useState, useEffect } from "react";
-import {
-  Routes,
-  Route,
-  useLocation,
-  Navigate
-} from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
@@ -35,14 +30,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const [isAuthenticated, setIsAuthenticated] = useState(
-    !!localStorage.getItem("token")
-  );
-
-  const isAuthPage =
-    location.pathname === "/login" ||
-    location.pathname === "/register";
-
+  // Charger les tâches lorsque l'utilisateur est connecté
   const loadTasks = async () => {
     try {
       setError("");
@@ -56,26 +44,20 @@ function App() {
   };
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    const authenticated = !!token;
-
-    setIsAuthenticated(authenticated);
-
-    if (!authenticated) {
-      setTasks([]);
+    if (location.pathname === "/login" ||
+        location.pathname === "/register") {
       setLoading(false);
       return;
     }
 
-    if (isAuthPage) {
+    if (localStorage.getItem("token")) {
+      loadTasks();
+    } else {
       setLoading(false);
-      return;
     }
-
-    setLoading(true);
-    loadTasks();
   }, [location.pathname]);
 
+  // Ajouter une tâche dans PostgreSQL
   const handleAddTask = async (newTask) => {
     try {
       const createdTask = await addTask(newTask);
@@ -85,6 +67,7 @@ function App() {
     }
   };
 
+  // Supprimer une tâche de PostgreSQL
   const handleDelete = async (id) => {
     try {
       await deleteTask(id);
@@ -96,10 +79,12 @@ function App() {
     }
   };
 
+  // Ouvrir la fenêtre de modification
   const handleEdit = (task) => {
     setSelectedTask(task);
   };
 
+  // Enregistrer les modifications dans PostgreSQL
   const handleSaveEdit = async (updatedTask) => {
     try {
       const savedTask = await updateTask(
@@ -119,23 +104,12 @@ function App() {
     }
   };
 
-  // Utilisateur non connecté : seules Login et Register sont accessibles
-  if (!isAuthenticated) {
-    return (
-      <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route
-          path="*"
-          element={<Navigate to="/login" replace />}
-        />
-      </Routes>
-    );
+  if (location.pathname === "/login") {
+    return <Login />;
   }
 
-  // Utilisateur connecté : interdire Login et Register
-  if (isAuthPage) {
-    return <Navigate to="/" replace />;
+  if (location.pathname === "/register") {
+    return <Register />;
   }
 
   if (loading) {
@@ -144,6 +118,7 @@ function App() {
 
   return (
     <div className="app-container">
+
       {error && <p className="error-message">{error}</p>}
 
       {selectedTask && (
@@ -193,9 +168,8 @@ function App() {
               />
             }
           />
-
-          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+
       </main>
     </div>
   );
