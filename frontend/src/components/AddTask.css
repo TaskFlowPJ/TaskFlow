@@ -1,0 +1,167 @@
+
+.add-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 29, 55, 0.45);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.add-modal {
+  width: 100%;
+  max-width: 550px;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(40, 30, 80, 0.2);
+  animation: addModalAppear 0.25s ease;
+}
+
+@keyframes addModalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.add-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.add-modal-header h2 {
+  color: #29243f;
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.add-modal-header p {
+  color: #9993a8;
+  font-size: 14px;
+}
+
+.add-close-btn {
+  border: none;
+  background: #f3f0fa;
+  color: #6f6684;
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.add-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 20px;
+  flex: 1;
+  min-width: 0;
+}
+
+.add-form-group label {
+  color: #49445c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.add-form-group input,
+.add-form-group textarea,
+.add-form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #e8e4f0;
+  border-radius: 11px;
+  background: #fcfbff;
+  color: #49445c;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.add-form-group textarea {
+  resize: vertical;
+}
+
+.add-form-group input:focus,
+.add-form-group textarea:focus,
+.add-form-group select:focus {
+  border-color: #9b7bea;
+  box-shadow: 0 0 0 3px #eee9ff;
+}
+
+.add-form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.add-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.add-modal-actions button {
+  padding: 12px 20px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-cancel-btn {
+  background: #f3f0fa;
+  color: #6f6684;
+  border: none;
+}
+
+.add-cancel-btn:hover {
+  background: #e9e4f3;
+}
+
+.add-save-btn {
+  background: linear-gradient(135deg, #9472e8, #b17ce5);
+  color: white;
+  border: none;
+  box-shadow: 0 5px 12px rgba(148, 114, 232, 0.2);
+}
+
+.add-save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(148, 114, 232, 0.3);
+}
+
+@media (max-width: 550px) {
+  .add-modal {
+    padding: 22px;
+  }
+
+  .add-form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .add-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .add-modal-actions button {
+    width: 100%;
+  }
+}

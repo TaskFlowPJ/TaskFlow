@@ -1,0 +1,12 @@
+#Pour définir la configuration du Backend et sa connexion à PostgreSQL.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: taskflow
+data:
+  PORT: "3000"
+  DB_HOST: "postgres-service"
+  DB_PORT: "5432"
+  DB_NAME: "taskflow_db"
+  DB_USER: "postgres"

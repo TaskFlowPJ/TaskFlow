@@ -1,0 +1,404 @@
+
+
+.dashboard-content {
+  width: 100%;
+  min-height: 100%;
+  padding: 35px 40px;
+  background: #faf9ff;
+  color: #292943;
+  box-sizing: border-box;
+}
+
+/* WELCOME SECTION */
+
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 38px 45px;
+  margin-bottom: 32px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #eeeaff, #ffeaf3, #e8f4ff);
+  box-shadow: 0 8px 25px rgba(111, 89, 190, 0.06);
+}
+
+.welcome-tag {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #7862d8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.welcome-text h1 {
+  margin: 0 0 12px;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 800;
+  color: #292943;
+}
+
+.welcome-text p {
+  margin: 0;
+  color: #77758d;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Decorative shapes without emojis */
+
+.welcome-decoration {
+  position: relative;
+  width: 125px;
+  height: 110px;
+  flex-shrink: 0;
+}
+
+.decoration-circle {
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  top: 5px;
+  right: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b9a8ff, #edb4dc);
+  opacity: 0.8;
+}
+
+.decoration-square {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  bottom: 0;
+  left: 0;
+  border-radius: 13px;
+  background: #ffffff;
+  transform: rotate(-15deg);
+  box-shadow: 0 5px 15px rgba(100, 80, 160, 0.1);
+}
+
+/* DASHBOARD ACTIONS */
+
+.dashboard-actions,
+.tasks-section-header,
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.dashboard-actions {
+  margin-bottom: 22px;
+}
+
+.dashboard-actions h2,
+.tasks-section-header h2,
+.progress-info h2 {
+  margin: 0 0 7px;
+  font-size: 21px;
+  font-weight: 750;
+  color: #292943;
+}
+
+.dashboard-actions p,
+.tasks-section-header p,
+.progress-info p {
+  margin: 0;
+  color: #9290a3;
+  font-size: 13px;
+}
+
+/* ADD BUTTON */
+
+.add-task-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #7965ed, #a16bea);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(121, 101, 237, 0.22);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.add-task-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgba(121, 101, 237, 0.3);
+}
+
+.add-task-button span {
+  font-size: 18px;
+}
+
+/* STATISTICS */
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  padding: 23px;
+  border: 1px solid #e9e5f5;
+  border-radius: 19px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(50, 45, 100, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(50, 45, 100, 0.09);
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  background: #f0edff;
+  color: #8068dc;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.stat-label {
+  color: #77758d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stat-card h2 {
+  margin: 18px 0 5px;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.stat-description {
+  margin: 0;
+  color: #aaa8b8;
+  font-size: 11px;
+}
+
+.stat-purple h2 {
+  color: #8269e9;
+}
+
+.stat-orange h2 {
+  color: #f0a33c;
+}
+
+.stat-blue h2 {
+  color: #55a5e8;
+}
+
+.stat-green h2 {
+  color: #35bd83;
+}
+
+.stat-orange .stat-icon {
+  background: #fff3e3;
+  color: #e69b35;
+}
+
+.stat-blue .stat-icon {
+  background: #e8f5ff;
+  color: #459cdd;
+}
+
+.stat-green .stat-icon {
+  background: #e7f9f0;
+  color: #35ad7c;
+}
+
+/* PROGRESS SECTION */
+
+.progress-section {
+  padding: 25px;
+  margin-bottom: 32px;
+  border: 1px solid #eeebf7;
+  border-radius: 19px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(50, 45, 100, 0.035);
+}
+
+.progress-info {
+  margin-bottom: 19px;
+}
+
+.progress-info strong {
+  color: #8269e9;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.progress-track {
+  width: 100%;
+  height: 11px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f0eef8;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #8269e9, #ee8fc2);
+  transition: width 0.4s ease;
+}
+
+.progress-caption {
+  margin: 11px 0 0;
+  color: #9996a9;
+  font-size: 12px;
+}
+
+/* RECENT TASKS */
+
+.tasks-section {
+  margin-top: 10px;
+}
+
+.tasks-section-header {
+  margin-bottom: 20px;
+}
+
+.task-count {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #f0edff;
+  color: #8068dc;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* EMPTY STATE */
+
+.empty-tasks {
+  padding: 45px 20px;
+  border: 1px dashed #dcd5f5;
+  border-radius: 18px;
+  background: white;
+  text-align: center;
+}
+
+.empty-decoration {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 15px;
+  border: 3px solid #dcd3ff;
+  border-radius: 50%;
+  background: #f2efff;
+}
+
+.empty-tasks h3 {
+  margin: 12px 0 8px;
+  color: #393650;
+}
+
+.empty-tasks p {
+  margin-bottom: 20px;
+  color: #9290a3;
+  font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+  .dashboard-content {
+    padding: 25px;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-content {
+    padding: 18px;
+  }
+
+  .welcome-section {
+    padding: 27px 22px;
+  }
+
+  .welcome-decoration {
+    width: 75px;
+    height: 75px;
+  }
+
+  .decoration-circle {
+    width: 55px;
+    height: 55px;
+  }
+
+  .decoration-square {
+    width: 27px;
+    height: 27px;
+  }
+
+  .welcome-text h1 {
+    font-size: 24px;
+  }
+
+  .welcome-text p {
+    font-size: 12px;
+  }
+
+  .dashboard-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stats-container {
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-card h2 {
+    font-size: 27px;
+  }
+
+  .stat-card-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .progress-section {
+    padding: 18px;
+  }
+
+  .tasks-section-header {
+    align-items: flex-start;
+  }
+}

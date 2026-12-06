@@ -1,0 +1,89 @@
+
+.task-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  margin-bottom: 15px;
+}
+
+.task-info {
+  flex: 1;
+}
+
+.task-info h3 {
+  color: #252542;
+  margin: 0 0 8px;
+}
+
+.task-info p {
+  color: #888;
+  margin: 0;
+}
+
+.task-details {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.task-status,
+.task-priority {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.to-do {
+  background: #fff3dc;
+  color: #d99116;
+}
+
+.in-progress {
+  background: #e3f2fd;
+  color: #2980b9;
+}
+
+.completed {
+  background: #e0f7e9;
+  color: #27ae60;
+}
+
+.low {
+  background: #e0f7e9;
+  color: #27ae60;
+}
+
+.medium {
+  background: #fff3dc;
+  color: #d99116;
+}
+
+.high {
+  background: #ffe4e4;
+  color: #e74c3c;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.task-actions button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #eeeeff;
+  color: #6c63ff;
+}
+
+.task-actions button:last-child {
+  background: #fff0f0;
+  color: #e74c3c;
+}

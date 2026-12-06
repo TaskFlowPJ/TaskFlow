@@ -1,0 +1,139 @@
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: #ffffff;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #eeeaf5;
+  box-sizing: border-box;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 55px;
+  padding-left: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #302b45;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #8274f8, #b49bff);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: 0 5px 12px rgba(130, 116, 248, 0.25);
+}
+
+.menu-label {
+  color: #aaa5b8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 0 0 18px 12px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  color: #777287;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.sidebar-link:hover {
+  background: #f7f5ff;
+  color: #7969e8;
+  transform: translateX(3px);
+}
+
+.sidebar-link.active {
+  background: #efedff;
+  color: #7565e8;
+  font-weight: 700;
+}
+
+.nav-icon {
+  width: 29px;
+  height: 29px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f1fa;
+  color: #89839f;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sidebar-link.active .nav-icon {
+  background: #ded9ff;
+  color: #7161e5;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: #eeeaf5;
+  margin-bottom: 20px;
+}
+
+.logout-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 12px;
+  background: #fff3f4;
+  color: #df737d;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.logout-button:hover {
+  background: #ffe6e9;
+}
+
+.logout-button .nav-icon {
+  background: #ffe3e6;
+  color: #df737d;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 200px;
+    padding: 22px 14px;
+  }
+
+  .sidebar-logo {
+    font-size: 19px;
+  }
+}
