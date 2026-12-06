@@ -11,7 +11,12 @@ function Sidebar() {
     );
 
     if (confirmLogout) {
-      navigate("/login");
+      // Supprimer les informations de connexion
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+
+      // Retourner vers Login
+      navigate("/login", { replace: true });
     }
   };
 
