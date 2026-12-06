@@ -9,14 +9,16 @@ const pool = new Pool({
     password: process.env.DB_PASSWORD
 });
 
-// Vérifier la connexion à PostgreSQL
-pool.connect()
-    .then((client) => {
-        console.log("PostgreSQL connected successfully!");
-        client.release();
-    })
-    .catch((error) => {
-        console.error("PostgreSQL connection error:", error.message);
-    });
+// Vérifier la connexion uniquement hors des tests
+if (process.env.NODE_ENV !== "test") {
+    pool.connect()
+        .then((client) => {
+            console.log("PostgreSQL connected successfully!");
+            client.release();
+        })
+        .catch((error) => {
+            console.error("PostgreSQL connection error:", error.message);
+        });
+}
 
 module.exports = pool;
