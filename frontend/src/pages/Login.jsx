@@ -7,9 +7,10 @@ import "./Login.css";
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const navigate = useNavigate();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -18,20 +19,31 @@ function Login() {
     setLoading(true);
 
     try {
-        const data = await loginUser(email, password);
+      const data = await loginUser(email, password);
 
-        // Sauvegarder le token et les informations utilisateur
-        localStorage.setItem("token", data.token);
+      if (!data.token) {
+        throw new Error("Authentication token is missing.");
+      }
+
+      // Sauvegarder le token
+      localStorage.setItem("token", data.token);
+
+      // Sauvegarder les informations utilisateur
+      if (data.user) {
         localStorage.setItem("user", JSON.stringify(data.user));
+      } else {
+        localStorage.removeItem("user");
+      }
 
-        // Rediriger vers le Dashboard
-        navigate("/");
+      // Rediriger vers Dashboard
+      navigate("/", { replace: true });
+
     } catch (err) {
-        setError(err.message);
+      setError(err.message || "Login failed.");
     } finally {
-        setLoading(false);
+      setLoading(false);
     }
-};
+  };
 
   return (
     <div className="login-page">
@@ -42,6 +54,7 @@ function Login() {
         </div>
 
         <h1>Welcome Back</h1>
+
         <p className="login-subtitle">
           Sign in to continue managing your tasks.
         </p>
@@ -80,16 +93,23 @@ function Login() {
               Forgot password?
             </a>
           </div>
-        {error && <p className="error-message">{error}</p>}     
-          <button type="submit" className="login-button" disabled={loading}>
+
+          {error && (
+            <p className="error-message">{error}</p>
+          )}
+
+          <button
+            type="submit"
+            className="login-button"
+            disabled={loading}
+          >
             {loading ? "Signing in..." : "Sign In"}
           </button>
 
         </form>
 
         <p className="login-register">
-          Don't have an account?
-          {" "}
+          Don't have an account?{" "}
           <Link to="/register">Create account</Link>
         </p>
 
