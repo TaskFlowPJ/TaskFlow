@@ -43,6 +43,14 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME_TASKFLOW }}
           password: ${{ secrets.DOCKERHUB_TOKEN_TASKFLOW }}
+          
+      - name: Debug secrets lengths
+        run: |
+          echo "USERNAME length: ${#USERNAME}"
+          echo "TOKEN length: ${#TOKEN}"
+        env:
+          USERNAME: ${{ secrets.DOCKERHUB_USERNAME_TASKFLOW }}
+          TOKEN: ${{ secrets.DOCKERHUB_TOKEN_TASKFLOW }}
 
       - name: Build and push frontend
         uses: docker/build-push-action@v6
