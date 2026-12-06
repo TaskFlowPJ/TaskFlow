@@ -55,8 +55,8 @@ jobs:
           context: ./frontend
           push: true
           tags: |
-            ghanmimolka/taskflow-frontend:latest
-            ghanmimolka/taskflow-frontend:${{ github.sha }}
+            achwekabo/pjtaskflow-frontend:v4
+            achwekabo/pjtaskflow-frontend:${{ github.sha }}
 
       - name: Build and push backend
         uses: docker/build-push-action@v6
@@ -64,8 +64,8 @@ jobs:
           context: ./backend
           push: true
           tags: |
-            ghanmimolka/taskflow-backend:latest
-            ghanmimolka/taskflow-backend:${{ github.sha }}
+            achwekabo/taskflow-backend:v1
+            achwekabo/taskflow-backend:${{ github.sha }}
 
   # JOB 2 : Déployer automatiquement sur Kubernetes
   deploy-to-kubernetes:
