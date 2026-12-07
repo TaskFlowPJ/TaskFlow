@@ -57,7 +57,7 @@ jobs:
           push: true
           tags: |
            achwekabo/taskflow-backend:v1
-           achwekabo/taskflow-backend:v1:${{ github.sha }}
+           achwekabo/taskflow-backend:${{ github.sha }}
 
        # Se connecter à Docker Hub frontend
       - name: Login to Docker Hub frontend
