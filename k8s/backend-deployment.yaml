@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: ghanmimolka/taskflow-backend:v2
+          image: achwekabo/taskflow-backend:v1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
