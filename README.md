@@ -234,5 +234,142 @@ minikube service frontend-service -n taskflow --url
 The TaskFlow frontend demonstrates the integration of modern frontend development with DevOps practices.
 
 React and Vite are used to develop the interface, Docker and Nginx provide production containerization, and Kubernetes with Minikube manages deployment and scaling.
-
 Finally, GitHub Actions automates the build, image publication and deployment process through a self-hosted runner.
+ 
+
+# TaskFlow — Backend 
+## 1. Project Overview
+TaskFlow is a web-based task management application developed as part of a DevOps project.
+
+The backend is developed using **Node.js 22 and Express**. It provides a REST API for user authentication and task management (CRUD). It communicates with a **PostgreSQL** database and enforces security using **JWT (JSON Web Tokens)** and **bcrypt** for password hashing.
+
+The backend is containerized using Docker and deployed on a local Kubernetes cluster using Minikube.
+.
+## 2. Tech Stack
+| Technology | Technical Role |
+|---|---|
+| Node.js 22 | JavaScript runtime environment |
+| Express | Web framework for REST API |
+| JavaScript | Application logic |
+| PostgreSQL | Relational database |
+| `pg` | PostgreSQL driver for Node.js |
+| bcrypt | Password hashing |
+| jsonwebtoken | JWT generation and verification |
+| dotenv | Environment variables management |
+| Node.js Test Runner | Unit testing framework |
+| Docker | Backend containerization |
+| Docker Hub | Docker image registry |
+| Kubernetes | Container orchestration |
+| Minikube | Local Kubernetes environment |
+| GitHub Actions | CI/CD automation |
+## 3. Architecture
+
+backend/
+├── src/
+│ ├── config/
+│ │ └── db.js # Configuration du pool PostgreSQL
+│ ├── controllers/
+│ │ ├── authController.js # Logique Inscription / Connexion
+│ │ └── taskController.js # Logique CRUD des tâches
+│ ├── middleware/
+│ │ └── authMiddleware.js # Vérification des tokens JWT
+│ └── routes/
+│ ├── authRoutes.js # Routes /auth
+│ └── taskRoutes.js # Routes /tasks
+├── tests/
+│ └── health.test.js # Tests unitaires (Node Test Runner)
+├── app.js # Configuration Express (middlewares, routes)
+├── server.js # Point d'entrée (démarrage du serveur)
+├── Dockerfile # Image Docker du backend
+└── package.json
+## 4.Prérequis
+- **Node.js** >= 22
+- **npm** >= 10
+- **PostgreSQL** >= 15 (ou via Docker)
+- **Docker** (optionnel, pour le déploiement)
+
+---
+
+##  5.Installation
+
+Se placer dans le dossier backend
+cd backend
+ Installer les dépendances
+npm install
+---
+
+## 6.Variables d'environnement
+Créer un fichier .env à la racine du dossier backend :
+
+PORT=3000
+NODE_ENV=development
+
+Base de données
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_NAME=taskflow_db
+DB_USER=postgres
+DB_PASSWORD=your_password
+
+JWT
+JWT_SECRET=votre_secret_jwt_tres_long_et_securise
+remarque : Ne jamais commiter le fichier .env sur Git. Il est déjà ignoré via .gitignore.
+---
+## 7.Base de données
+Le schéma SQL se trouve dans database/schema.sql. Pour l'initialiser :
+Option 1 : Localement avec psql
+psql -U postgres -d taskflow_db -f ../database/schema.sql
+Option 2 : Via Docker
+docker run -d --name postgres-taskflow \
+  -e POSTGRES_DB=taskflow_db \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=your_password \
+  -p 5432:5432 \
+  postgres:15
+ Puis appliquer le schéma
+docker exec -i postgres-taskflow psql -U postgres -d taskflow_db < ../database/schema.sql
+---
+## 8.Lancement
+cd backend 
+npm run dev
+---
+## 9.Tests
+Le projet utilise le Node.js Test Runner natif (node:test)
+npm test
+---
+## 10.Docker
+### Construire l'image
+docker build -t taskflow-backend:v1 .
+### Lancer le conteneur
+docker run -d --name taskflow-backend \
+  -p 3000:3000 \
+  --env-file .env \
+  taskflow-backend:v1
+### Via Docker Hub (image publiée)
+docker pull achwekabo/taskflow-backend:v1
+docker run -d -p 3000:3000 --env-file .env achwekabo/taskflow-backend:v1
+
+## 11.Kubernetes
+Le déploiement K8s est automatisé via GitHub Actions. Les manifestes se trouvent dans k8s/ à la racine du projet :
+
+namespace.yaml ===================> Namespace taskflow
+postgres-secret.yaml=============> 	Credentials PostgreSQL
+postgres-pvc.yaml=================>	Volume persistant pour PostgreSQL
+postgres-deployment.yaml==========>	Déploiement PostgreSQL
+postgres-service.yaml============>	Service PostgreSQL (ClusterIP)
+backend-configmap.yaml===========>	Variables de config (DB host, port, etc.)
+backend-deployment.yaml==========>	Déploiement du backend (2 replicas)
+backend-service.yaml==============>	Service backend (NodePort 30081)
+
+### 12.Commandes utiles
+Appliquer tous les manifestes
+kubectl apply -f k8s/
+
+Vérifier les pods
+kubectl get pods -n taskflow
+
+Voir les logs du backend
+kubectl logs -l app=backend -n taskflow
+
+Accéder au backend via NodePort
+minikube service backend-service -n taskflow
