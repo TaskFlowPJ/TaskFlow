@@ -1,7 +1,12 @@
 
 import Register from "./pages/Register";
 import { useState, useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import {
+  Routes,
+  Route,
+  useLocation,
+  Navigate
+} from "react-router-dom";
 
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
@@ -30,7 +35,9 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Charger les tâches lorsque l'utilisateur est connecté
+  const isAuthenticated = Boolean(localStorage.getItem("token"));
+
+  // Charger les tâches uniquement si l'utilisateur est connecté
   const loadTasks = async () => {
     try {
       setError("");
@@ -44,20 +51,24 @@ function App() {
   };
 
   useEffect(() => {
-    if (location.pathname === "/login" ||
-        location.pathname === "/register") {
+    if (
+      location.pathname === "/login" ||
+      location.pathname === "/register"
+    ) {
       setLoading(false);
       return;
     }
 
     if (localStorage.getItem("token")) {
+      setLoading(true);
       loadTasks();
     } else {
+      setTasks([]);
       setLoading(false);
     }
   }, [location.pathname]);
 
-  // Ajouter une tâche dans PostgreSQL
+  // Ajouter une tâche
   const handleAddTask = async (newTask) => {
     try {
       const createdTask = await addTask(newTask);
@@ -67,7 +78,7 @@ function App() {
     }
   };
 
-  // Supprimer une tâche de PostgreSQL
+  // Supprimer une tâche
   const handleDelete = async (id) => {
     try {
       await deleteTask(id);
@@ -84,7 +95,7 @@ function App() {
     setSelectedTask(task);
   };
 
-  // Enregistrer les modifications dans PostgreSQL
+  // Enregistrer les modifications
   const handleSaveEdit = async (updatedTask) => {
     try {
       const savedTask = await updateTask(
@@ -104,12 +115,20 @@ function App() {
     }
   };
 
+  // Pages publiques
   if (location.pathname === "/login") {
-    return <Login />;
+    return isAuthenticated
+      ? <Navigate to="/" replace />
+      : <Login />;
   }
 
   if (location.pathname === "/register") {
     return <Register />;
+  }
+
+  // Protéger toutes les pages privées
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
   }
 
   if (loading) {
@@ -168,6 +187,8 @@ function App() {
               />
             }
           />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
 
       </main>
