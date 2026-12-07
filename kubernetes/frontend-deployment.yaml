@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: achwekabo/pjtaskflow-frontend:v4
+          image: ghanmimolka/taskflow-frontend:v4
           imagePullPolicy: Always
           ports:
             - containerPort: 80
