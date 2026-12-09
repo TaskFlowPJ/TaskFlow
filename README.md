@@ -236,3 +236,5 @@ The TaskFlow frontend demonstrates the integration of modern frontend developmen
 React and Vite are used to develop the interface, Docker and Nginx provide production containerization, and Kubernetes with Minikube manages deployment and scaling.
 
 Finally, GitHub Actions automates the build, image publication and deployment process through a self-hosted runner.
+
+Thank you
